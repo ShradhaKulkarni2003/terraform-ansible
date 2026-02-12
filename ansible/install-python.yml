@@ -1,0 +1,30 @@
+- name: Install Python 3.12 on local Ubuntu
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install dependencies
+      apt:
+        name: software-properties-common
+        state: present
+
+    - name: Add deadsnakes PPA
+      apt_repository:
+        repo: ppa:deadsnakes/ppa
+        state: present
+
+    - name: Install Python 3.12
+      apt:
+        name: python3.12
+        state: present
+
+    - name: Verify Python version
+      command: python3.12 --version
+      register: python_version
+
+    - debug:
+        msg: "{{ python_version.stdout }}"
